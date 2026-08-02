@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.govista.app",
+      "sha256_cert_fingerprints": [
+        "48:48:5F:95:F9:FF:6B:C1:A2:43:FD:88:0A:F4:04:40:47:5C:7A:75:3E:8B:9E:48:7B:5D:95:82:E9:97:F4:23"
+      ]
+    }
+  }
+]

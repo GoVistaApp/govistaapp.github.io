@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GoVista Invite</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --btn: #0284c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #1e3a5f 0%, transparent 55%),
+        radial-gradient(900px 500px at 100% 0%, #164e63 0%, transparent 50%),
+        var(--bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .wrap {
+      width: min(420px, 100%);
+      background: rgba(17, 24, 39, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 18px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    h1 { font-size: 1.55rem; margin: 0 0 8px; font-weight: 600; }
+    p { color: var(--muted); line-height: 1.5; margin: 0 0 16px; }
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: 0.12em;
+      font-size: 1.25rem;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      display: inline-block;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin: 8px 0;
+      font: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      color: #fff;
+      background: var(--btn);
+    }
+    .btn.secondary { background: transparent; border: 1px solid rgba(148,163,184,.45); color: var(--text); }
+    .hint { font-size: 0.9rem; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>GoVista</h1>
+    <p id="status">Opening your trip invite…</p>
+    <div class="code" id="codeBox" hidden>—</div>
+    <a class="btn" id="openApp" href="#">Open in GoVista</a>
+    <a class="btn secondary" href="https://play.google.com/store/apps/details?id=com.govista.app">Google Play</a>
+    <a class="btn secondary" href="https://apps.apple.com/app/id6762091690">App Store</a>
+    <p class="hint">If the app does not open, install GoVista and use the code above:<br/>Favorites → ⋮ → Join with code</p>
+  </main>
+  <script>
+    (function () {
+      function extractCode() {
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get('code') || params.get('c');
+        if (q) return q.trim();
+        var parts = window.location.pathname.split('/').filter(Boolean);
+        var inviteIdx = parts.indexOf('invite');
+        if (inviteIdx >= 0 && parts[inviteIdx + 1]) return parts[inviteIdx + 1];
+        return '';
+      }
+
+      var code = extractCode();
+      var status = document.getElementById('status');
+      var codeBox = document.getElementById('codeBox');
+      var openApp = document.getElementById('openApp');
+
+      if (!code) {
+        status.textContent = 'Page not found.';
+        openApp.style.display = 'none';
+        return;
+      }
+
+      codeBox.hidden = false;
+      codeBox.textContent = code;
+      status.textContent = 'Invite code';
+      var deepLink = 'govista://invite/' + encodeURIComponent(code);
+      openApp.href = deepLink;
+      window.location.href = deepLink;
+    })();
+  </script>
+</body>
+</html>

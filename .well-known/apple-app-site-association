@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "HCK4XPF4TK.com.govista.app",
+        "paths": ["/invite/*", "/invite"]
+      }
+    ]
+  }
+}
