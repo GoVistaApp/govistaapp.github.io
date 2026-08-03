@@ -103,7 +103,9 @@
       status.textContent = 'Invite code';
       var deepLink = 'govista://invite/' + encodeURIComponent(code);
       openApp.href = deepLink;
-      window.location.href = deepLink;
+      setTimeout(function () {
+        window.location.href = deepLink;
+      }, 800);
     })();
   </script>
 </body>

@@ -109,8 +109,11 @@
       var deepLink = 'govista://invite/' + encodeURIComponent(code);
       openApp.href = deepLink;
 
-      // Try to hand off to the installed app.
-      window.location.href = deepLink;
+      // Prefer Universal Links / App Links. Only fall back to custom scheme
+      // after a short delay so iOS doesn't bounce through Safari + restart.
+      setTimeout(function () {
+        window.location.href = deepLink;
+      }, 800);
     })();
   </script>
 </body>

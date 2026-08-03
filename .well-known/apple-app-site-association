@@ -4,8 +4,16 @@
     "details": [
       {
         "appID": "HCK4XPF4TK.com.govista.app",
-        "paths": ["/invite/*", "/invite"]
+        "paths": [
+          "/invite/*",
+          "/invite/",
+          "/invite",
+          "/invite/*/*"
+        ]
       }
     ]
+  },
+  "webcredentials": {
+    "apps": ["HCK4XPF4TK.com.govista.app"]
   }
 }
